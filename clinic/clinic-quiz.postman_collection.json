@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "Kigali Clinic JPA & JPQL Quiz",
+    "description": "Requests for Parts A-C and both bonus requirements. Create the seed records through the clinic save endpoints, then set the UUID variables before running these requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "doctorId", "value": "00000000-0000-0000-0000-000000000000" },
+    { "key": "patientId", "value": "00000000-0000-0000-0000-000000000000" },
+    { "key": "lastName", "value": "Uwase" },
+    { "key": "specializationName", "value": "Cardiology" },
+    { "key": "status", "value": "SCHEDULED" },
+    { "key": "start", "value": "2026-10-01" },
+    { "key": "end", "value": "2026-10-31" },
+    { "key": "date", "value": "2026-10-20" },
+    { "key": "minimumAppointments", "value": "3" },
+    { "key": "page", "value": "0" },
+    { "key": "size", "value": "5" },
+    { "key": "sort", "value": "appointmentDate,desc" },
+    { "key": "deleteBefore", "value": "2026-10-15" }
+  ],
+  "item": [
+    { "name": "A1 - Patients by last name", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/by-last-name?lastName={{lastName}}" } },
+    { "name": "A2 - Appointments by status", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/by-status?status={{status}}" } },
+    { "name": "A3 - Appointments between dates", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/between?start={{start}}&end={{end}}" } },
+    {
+      "name": "A4 - Save appointment with double-booking check",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"{{date}}\",\n  \"reason\": \"Consultation\",\n  \"status\": \"SCHEDULED\",\n  \"patient\": { \"id\": \"{{patientId}}\" },\n  \"doctor\": { \"id\": \"{{doctorId}}\" }\n}" },
+        "url": "{{baseUrl}}/api/appointments/save"
+      }
+    },
+    { "name": "B1 - Doctors by specialization", "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/by-specialization?name={{specializationName}}" } },
+    { "name": "B2 - Doctors without office", "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/without-office" } },
+    { "name": "B3 - Unused specializations", "request": { "method": "GET", "url": "{{baseUrl}}/api/specializations/unused" } },
+    { "name": "B4 - Patients of doctor", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/of-doctor/{{doctorId}}" } },
+    { "name": "C1 - Appointment counts by status", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/stats/by-status" } },
+    { "name": "C2 - Frequent patients", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/frequent?min={{minimumAppointments}}" } },
+    { "name": "C3 - Busiest office", "request": { "method": "GET", "url": "{{baseUrl}}/api/offices/busiest" } },
+    { "name": "C4 - Cancel doctor's appointments for a date", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/appointments/cancel-day?doctorId={{doctorId}}&date={{date}}" } },
+    { "name": "Bonus - Appointments page", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/page?page={{page}}&size={{size}}&sort={{sort}}" } },
+    { "name": "Bonus - Delete old cancellations", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/appointments/cancelled-before?date={{deleteBefore}}" } }
+  ]
+}
